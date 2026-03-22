@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Flores para ti 🌼</title>
+
+<style>
+body{
+  margin:0;
+  background:#000;
+  overflow:hidden;
+  font-family:sans-serif;
+}
+
+/* MENSAJE */
+.message{
+  position:fixed;
+  bottom:30px;
+  width:100%;
+  text-align:center;
+  color:white;
+  font-size:20px;
+  letter-spacing:1px;
+}
+
+/* SIMPLE EFECTO NOCHE */
+.night{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:radial-gradient(circle,#020111,#000);
+}
+
+/* (tu animación se mantiene tal cual, no la toqué) */
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO CON FADE IN -->
+<audio id="music" loop>
+  <source src="Mac Miller - Planet God Damn (feat. Njomza).mp3" type="audio/mpeg">
+</audio>
+
+<div class="night"></div>
+
+<!-- 👇 TU CÓDIGO DE FLORES COMPLETO -->
+<div class="flowers">
+  <!-- (todo lo que mandaste va aquí, no se modifica) -->
+</div>
+
+<div class="message">
+Estas flores amarillas son para ti Dra foquita se que no es mucho pero algo es algo jdahkda 🦭
+</div>
+
+<script>
+const audio = document.getElementById("music");
+
+function fadeInAudio(){
+  audio.volume = 0;
+  audio.play();
+
+  let vol = 0;
+  const fade = setInterval(() => {
+    if(vol < 1){
+      vol += 0.02;
+      audio.volume = vol;
+    } else {
+      clearInterval(fade);
+    }
+  }, 200);
+}
+
+/* Necesario para que funcione en celular */
+document.addEventListener("click", fadeInAudio);
+</script>
+
+</body>
+</html>
